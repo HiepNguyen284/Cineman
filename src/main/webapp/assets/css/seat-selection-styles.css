@@ -1,0 +1,409 @@
+/* Seat Selection Specific Styles */
+
+/* Card Layout */
+.card {
+  background: white;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.card-title {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.movie-info h2 {
+  font-size: 22px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.movie-details {
+  color: #666;
+}
+
+/* Seat Container */
+.seat-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.screen {
+  background: #333;
+  color: white;
+  text-align: center;
+  padding: 12px 30px;
+  border-radius: 50px;
+  max-width: 300px;
+  font-weight: bold;
+  font-size: 16px;
+  margin-bottom: 20px;
+}
+
+.seat-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.row-label {
+  width: 30px;
+  text-align: center;
+  font-weight: bold;
+  color: #666;
+  font-size: 14px;
+}
+
+.seat {
+  width: 35px;
+  height: 35px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  margin: 2px;
+}
+
+/* Seat States and Types */
+
+/* Ghế thường */
+.seat.regular.available {
+  background: #e8f5e8;
+  border: 2px solid #28a745;
+  color: #28a745;
+}
+
+.seat.regular.available:hover {
+  background: #28a745;
+  color: white;
+  transform: scale(1.05);
+}
+
+.seat.regular.selected {
+  background: #007bff;
+  border: 2px solid #0056b3;
+  color: white;
+  transform: scale(1.05);
+}
+
+/* Ghế VIP */
+.seat.vip.available {
+  background: #fff3cd;
+  border: 2px solid #ffc107;
+  color: #856404;
+}
+
+.seat.vip.available:hover {
+  background: #ffc107;
+  color: #212529;
+  transform: scale(1.05);
+}
+
+.seat.vip.selected {
+  background: #ffc107;
+  border: 2px solid #e0a800;
+  color: #212529;
+  transform: scale(1.05);
+}
+
+/* Ghế đôi */
+.seat.couple.available {
+  background: #f8d7da;
+  border: 2px solid #e83e8c;
+  color: #721c24;
+  width: 50px; /* Wider for couple seats */
+}
+
+.seat.couple.available:hover {
+  background: #e83e8c;
+  color: white;
+  transform: scale(1.05);
+}
+
+.seat.couple.selected {
+  background: #e83e8c;
+  border: 2px solid #d91a72;
+  color: white;
+  transform: scale(1.05);
+  width: 50px;
+}
+
+/* Ghế đã bán (không thể chọn) */
+.seat.sold {
+  background: #6c757d !important;
+  border: 2px solid #495057 !important;
+  color: white !important;
+  cursor: not-allowed !important;
+  opacity: 0.7;
+}
+
+.seat.sold:hover {
+  transform: none !important;
+  background: #6c757d !important;
+  color: white !important;
+}
+
+/* Legend */
+.legend {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 25px;
+  padding: 20px;
+  background: #f8f9fa;
+  border-radius: 10px;
+  border: 1px solid #e9ecef;
+  flex-wrap: wrap;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #333;
+  padding: 5px 10px;
+  background: white;
+  border-radius: 6px;
+}
+
+.legend-seat {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+/* Legend seat colors */
+.legend-seat.regular.available {
+  background: #e8f5e8;
+  border: 2px solid #28a745;
+}
+
+.legend-seat.vip.available {
+  background: #fff3cd;
+  border: 2px solid #ffc107;
+}
+
+.legend-seat.couple.available {
+  background: #f8d7da;
+  border: 2px solid #e83e8c;
+  width: 30px; /* Wider for couple seats in legend */
+}
+
+.legend-seat.selected {
+  background: #007bff;
+  border: 2px solid #0056b3;
+}
+
+.legend-seat.sold {
+  background: #6c757d;
+  border: 2px solid #495057;
+}
+
+/* Action Buttons */
+.action-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.back-btn {
+  flex: 1;
+  padding: 12px;
+  background: #6c757d;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.back-btn:hover {
+  background: #545b62;
+}
+
+.next-btn {
+  flex: 2;
+  padding: 12px;
+  background: #28a745;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.next-btn:hover {
+  background: #218838;
+}
+
+.next-btn:disabled {
+  background: #6c757d;
+  cursor: not-allowed;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .seat {
+    width: 30px;
+    height: 30px;
+    font-size: 9px;
+  }
+
+  .legend {
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .legend-item {
+    font-size: 12px;
+  }
+
+  .seat-container {
+    padding: 10px;
+  }
+
+  .action-buttons {
+    flex-direction: column;
+  }
+
+  .back-btn,
+  .next-btn {
+    flex: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .seat {
+    width: 25px;
+    height: 25px;
+    font-size: 8px;
+    gap: 4px;
+  }
+
+  .seat-row {
+    gap: 4px;
+  }
+
+  .row-label {
+    width: 25px;
+    font-size: 12px;
+  }
+
+  .screen {
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+
+  .card {
+    padding: 15px;
+  }
+
+  .legend {
+    gap: 10px;
+    padding: 10px;
+  }
+}
+
+/* Animation for seat selection */
+@keyframes seatSelect {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes seatHover {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.05);
+  }
+}
+
+.seat.selected {
+  animation: seatSelect 0.3s ease;
+}
+
+/* Hover effects for better UX */
+.seat:not(.sold):hover {
+  animation: seatHover 0.2s ease forwards;
+}
+
+.seat.sold:hover {
+  cursor: not-allowed;
+  animation: none;
+}
+
+/* Loading state for seats */
+.seat.loading {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* Pulse animation for available seats */
+.seat.available {
+  position: relative;
+}
+
+.seat.available:before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  border-radius: 8px;
+  background: transparent;
+  transition: all 0.3s ease;
+}
+
+.seat.vip.available:hover:before {
+  background: rgba(255, 193, 7, 0.2);
+}
+
+.seat.couple.available:hover:before {
+  background: rgba(232, 62, 140, 0.2);
+}
+
+.seat.regular.available:hover:before {
+  background: rgba(40, 167, 69, 0.2);
+}
+
+/* Selected seats summary styling - Updated */
+#selectedSeatsDisplay {
+  background: #e7f3ff;
+  border: 1px solid #007bff;
+  border-radius: 4px;
+  padding: 10px;
+  margin: 10px 0;
+}
+
+#selectedSeatsDisplay p {
+  margin: 0;
+  color: #0056b3;
+  font-weight: 500;
+}
